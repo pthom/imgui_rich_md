@@ -32,23 +32,23 @@ namespace Snippets
     void _SetLanguage(TextEditor& editor, SnippetLanguage lang)
     {
         if (lang == SnippetLanguage::Cpp)
-            editor.SetLanguage(TextEditor::Language::Cpp());
+            editor.SetLanguage(TextEditor::LookupLanguage("C++"));
         else if (lang == SnippetLanguage::Hlsl)
-            editor.SetLanguage(TextEditor::Language::Hlsl());
+            editor.SetLanguage(TextEditor::LookupLanguage("HLSL"));
         else if (lang == SnippetLanguage::Glsl)
-            editor.SetLanguage(TextEditor::Language::Glsl());
+            editor.SetLanguage(TextEditor::LookupLanguage("GLSL"));
         else if (lang == SnippetLanguage::C)
-            editor.SetLanguage(TextEditor::Language::C());
+            editor.SetLanguage(TextEditor::LookupLanguage("C"));
         else if (lang == SnippetLanguage::Sql)
-            editor.SetLanguage(TextEditor::Language::Sql());
+            editor.SetLanguage(TextEditor::LookupLanguage("SQL"));
         else if (lang == SnippetLanguage::AngelScript)
-            editor.SetLanguage(TextEditor::Language::AngelScript());
+            editor.SetLanguage(TextEditor::LookupLanguage("AngelScript"));
         else if (lang == SnippetLanguage::Lua)
-            editor.SetLanguage(TextEditor::Language::Lua());
+            editor.SetLanguage(TextEditor::LookupLanguage("Lua"));
         else if (lang == SnippetLanguage::Python)
-            editor.SetLanguage(TextEditor::Language::Python());
+            editor.SetLanguage(TextEditor::LookupLanguage("Python"));
         else if (lang == SnippetLanguage::Markdown)
-            editor.SetLanguage(TextEditor::Language::Markdown());
+            editor.SetLanguage(TextEditor::LookupLanguage("Markdown"));
         else if (lang == SnippetLanguage::PlainText)
             editor.SetLanguage(nullptr);
     }

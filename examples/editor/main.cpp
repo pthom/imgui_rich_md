@@ -92,7 +92,7 @@ static TextEditor& Editor()
     static bool initialized = false;
     if (!initialized)
     {
-        editor.SetLanguage(TextEditor::Language::Markdown());
+        editor.SetLanguage(TextEditor::LookupLanguage("Markdown"));
         editor.SetPalette(TextEditor::GetDarkPalette());
         editor.SetShowWhitespacesEnabled(false);
         editor.SetText(gText);
