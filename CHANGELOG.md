@@ -15,6 +15,7 @@
 - The selection's highlight over inline code, `<sub>` and `<sup>` is as tall as the line, as over the text around them. By Mark Jansen, for inline code.
 - `IMGUI_RICHMD_WITH_CODE_EDITOR` builds with RichMd as the top-level project: the fetched ImGuiColorTextEdit is compiled as C++17. It failed (`std::clamp`), since nothing set its standard.
 - `MarkdownFontOptions` takes the application's own fonts (`regularFont`, `boldFont`, ..., `codeFont`) instead of the font files. By Mark Jansen.
+- `MarkdownCallbacks::OnContextMenu` adds the application's items at the end of the menu of a right click on the text, below a separator. By Mark Jansen.
 
 # v1.0.0 (2026-10-21)
 
