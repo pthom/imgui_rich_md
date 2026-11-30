@@ -4,6 +4,7 @@
 
 - JavaScript and shell code is highlighted, in code blocks (`js`, `javascript`, `sh`, `bash`, `shell`) and in rendered files (`.js`, `.mjs`, `.sh`, `.bash`): `SnippetLanguage::JavaScript` and `SnippetLanguage::Shell`. It needs a ColorTextEdit with these languages (the fork pthom/ImGuiColorTextEdit, branch imgui_bundle).
 - Follows ColorTextEdit's key mappings, which replace `SetFindReplaceEnabled()` (its fork follows upstream since 2026-12-03). In a document, Ctrl+F in a code block still opens the document's search.
+- `RichMd::ScrollToHeading()` scrolls the current document to a heading, given its title or its slug. By Mark Jansen @learn-more ([imgui_rich_md#6](https://github.com/pthom/imgui_rich_md/pull/6)).
 
 # v1.1.0 (2026-12-01)
 

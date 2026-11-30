@@ -291,7 +291,7 @@ void Renderer::fold_heading(int level, float top, ImGuiID id)
 
 // The anchor of a heading, as GitHub makes it: lower case, the spaces as hyphens, the ASCII punctuation dropped but
 // '-' and '_'. The other characters are kept as they are.
-static std::string heading_slug(const std::string& text)
+std::string HeadingSlug(const std::string& text)
 {
 	std::string slug;
 	for (unsigned char c : text) {
@@ -308,7 +308,7 @@ static std::string heading_slug(const std::string& text)
 // A slug made unique among those given so far: a repeated one gets -1, -2..., as GitHub numbers them (github-slugger)
 std::string UniqueSlug(const std::string& text, std::unordered_map<std::string, int>& occurrences)
 {
-	const std::string base = heading_slug(text);
+	const std::string base = HeadingSlug(text);
 	std::string slug = base;
 	while (occurrences.count(slug))
 		slug = base + "-" + std::to_string(++occurrences[base]);

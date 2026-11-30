@@ -2154,6 +2154,17 @@ namespace RichMd
         return renderer->document_heading(level, text);
     }
 
+    // Taken by EndDocument() as an anchor clicked in a render
+    void ScrollToHeading(const std::string& titleOrSlug)
+    {
+        Context* context = gCurrentContext;
+        if (!context || !context->document) {
+            IM_ASSERT_USER_ERROR(false, "RichMd: ScrollToHeading() outside of BeginDocument() / EndDocument()");
+            return;
+        }
+        context->document->renders.clickedAnchor = HeadingSlug(titleOrSlug);
+    }
+
     // A text file: from the assets, else from the file system as is (a source file rendering itself)
     static std::optional<std::string> _ReadTextAssetOrFile(const std::string& path)
     {

@@ -451,6 +451,9 @@ private:
 	MD_PARSER m_md;
 };
 
+// Returns a slug unchanged
+std::string HeadingSlug(const std::string& text);
+
 // A slug made from a heading's text, unique among those given so far (a repeated one gets -1, -2...)
 std::string UniqueSlug(const std::string& text, std::unordered_map<std::string, int>& occurrences);
 
