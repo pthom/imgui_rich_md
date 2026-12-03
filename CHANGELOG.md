@@ -1,5 +1,9 @@
 # Changelog
 
+# Unreleased
+
+- JavaScript and shell code is highlighted, in code blocks (`js`, `javascript`, `sh`, `bash`, `shell`) and in rendered files (`.js`, `.mjs`, `.sh`, `.bash`): `SnippetLanguage::JavaScript` and `SnippetLanguage::Shell`. It needs a ColorTextEdit with these languages (the fork pthom/ImGuiColorTextEdit, branch imgui_bundle).
+
 # v1.1.0 (2026-12-01)
 
 ## Markdown

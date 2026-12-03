@@ -323,6 +323,8 @@ namespace RichMd
         if (lower == "lua") return Snippets::SnippetLanguage::Lua;
         if (lower == "angelscript") return Snippets::SnippetLanguage::AngelScript;
         if (lower == "markdown" || lower == "md") return Snippets::SnippetLanguage::Markdown;
+        if (lower == "javascript" || lower == "js") return Snippets::SnippetLanguage::JavaScript;
+        if (lower == "sh" || lower == "bash" || lower == "shell") return Snippets::SnippetLanguage::Shell;
         return Snippets::SnippetLanguage::PlainText;
     }
 

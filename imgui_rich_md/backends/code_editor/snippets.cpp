@@ -49,6 +49,10 @@ namespace Snippets
             editor.SetLanguage(TextEditor::LookupLanguage("Python"));
         else if (lang == SnippetLanguage::Markdown)
             editor.SetLanguage(TextEditor::LookupLanguage("Markdown"));
+        else if (lang == SnippetLanguage::JavaScript)
+            editor.SetLanguage(TextEditor::LookupLanguage("JavaScript"));
+        else if (lang == SnippetLanguage::Shell)
+            editor.SetLanguage(TextEditor::LookupLanguage("Shell"));
         else if (lang == SnippetLanguage::PlainText)
             editor.SetLanguage(nullptr);
     }

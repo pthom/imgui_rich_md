@@ -113,6 +113,7 @@ namespace
             {"cc", {Syntax::CLike, "cpp"}}, {"cxx", {Syntax::CLike, "cpp"}}, {"hpp", {Syntax::CLike, "cpp"}},
             {"hh", {Syntax::CLike, "cpp"}}, {"glsl", {Syntax::CLike, "glsl"}}, {"vert", {Syntax::CLike, "glsl"}},
             {"frag", {Syntax::CLike, "glsl"}}, {"js", {Syntax::CLike, "javascript"}}, {"ts", {Syntax::CLike, "typescript"}},
+            {"mjs", {Syntax::CLike, "javascript"}},
             {"md", {Syntax::Markdown, ""}}, {"markdown", {Syntax::Markdown, ""}},
             {"json", {Syntax::Other, "json"}}, {"cmake", {Syntax::Other, "cmake"}}, {"txt", {Syntax::Other, ""}}};
         auto it = table.find(ext);

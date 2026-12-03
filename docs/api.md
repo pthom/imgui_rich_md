@@ -785,6 +785,8 @@ A snippet: its code, its language, its look.
         Lua,
         Python,
         Markdown,
+        JavaScript,
+        Shell,
         PlainText   // no highlighting
     };
 

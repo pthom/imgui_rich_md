@@ -31,6 +31,8 @@ namespace Snippets
         Lua,
         Python,
         Markdown,
+        JavaScript,
+        Shell,
         PlainText   // no highlighting
     };
 
