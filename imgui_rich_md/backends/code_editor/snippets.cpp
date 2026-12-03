@@ -57,6 +57,31 @@ namespace Snippets
             editor.SetLanguage(nullptr);
     }
 
+    // The editor's own find keys (find, find all, find next): on, or off so that they reach the document's search
+    void _SetFindKeysEnabled(TextEditor& editor, bool enabled)
+    {
+        auto isFindFunction = [](TextEditor::Function function) {
+            return function == TextEditor::Function::openFindReplace || function == TextEditor::Function::findAll ||
+                   function == TextEditor::Function::findNext;
+        };
+        const TextEditor::KeyMappings& current = editor.GetKeyMappings();
+        bool hasFindKeys = std::any_of(current.begin(), current.end(), [&](const TextEditor::KeyMapping& mapping) {
+            return isFindFunction(mapping.function);
+        });
+        if (hasFindKeys == enabled)
+            return;
+        if (enabled)
+        {
+            editor.ResetKeyMappings();
+            return;
+        }
+        TextEditor::KeyMappings keyMappings = current;
+        for (const TextEditor::KeyMapping& mapping : current)
+            if (isFindFunction(mapping.function))
+                keyMappings.deleteMapping(mapping.keychord);
+        editor.SetKeyMappings(keyMappings);
+    }
+
 #if defined(__EMSCRIPTEN__) && defined(IMGUI_RICHMD_EMSCRIPTEN_SDL2)
     void _ProcessClipboard_Emscripten(TextEditor& editor)
     {
@@ -336,7 +361,7 @@ namespace Snippets
         // in a long snippet. In a document, the editor's own find is off: Ctrl+F reaches the document's.
         if (search != nullptr)
         {
-            editor.SetFindReplaceEnabled(!search->inDocument);
+            _SetFindKeysEnabled(editor, !search->inDocument);
             if (!_SameMatches(search->matches, state.shownMatches))
             {
                 editor.ClearSquiggles();
