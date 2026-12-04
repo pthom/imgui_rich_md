@@ -147,6 +147,9 @@ namespace RichMd
     // the title is drawn by other means (an ImGui text, a plot's own title), or not at all. Returns whether the section
     // shows: false when a fold hides it (MarkdownOptions::foldableHeadings), and the application skips its widgets.
     bool DocumentHeading(int level, const std::string& text, bool drawTitle = true);
+    // Scrolls the document to a heading, as a link does, given its title or its slug (`## The end` has the slug `the-end`).
+    // Call it between BeginDocument() and EndDocument().
+    void ScrollToHeading(const std::string& titleOrSlug);
     // ::endcode
 
     // =================================================================================================================

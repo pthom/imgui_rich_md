@@ -11,6 +11,7 @@
 // Ctrl+F in it opens the document's find bar. When the system asks for reduced motion, a scroll jumps (unless
 // ScrollAnimation::Always). The user errors (a document inside a document, an EndDocument() without its
 // BeginDocument(), a document left open) are reported.
+// ScrollToHeading() scrolls to a heading for the application, as a link does.
 #include "imgui.h"
 #include "imgui_internal.h"  // ImAbs, ImGuiContext::ErrorCountCurrentFrame, the child windows
 #include "imgui_impl_null.h"
@@ -191,6 +192,42 @@ static bool CheckRenderDocument()
     ImVec2 topLeft = ChildNamed(DocumentWindow("one call"), "##content")->DC.CursorStartPos;  // inside its padding
     ClickFirstLine(topLeft, content);
     return Expect("RenderDocument(): a link scrolls to its heading", scrollY > 0.f && ImAbs(scrollY - endY) <= 1.f);
+}
+
+// ScrollToHeading() takes a slug or a title
+static bool CheckScrollToHeading()
+{
+    const std::string md = Lines(0, 30) + "## The end\n\n" + Lines(30, 60);
+    std::string target;
+    const char* id = "";
+    float scrollY = 0.f, endY = -1.f;
+    auto content = [&]() {
+        RichMd::BeginDocument(id, ImVec2(0.f, 200.f));
+        RichMd::Render(md);
+        for (const RichMd::Heading& h : RichMd::LastRenderHeadings())
+            if (h.slug == "the-end")
+                endY = h.y;
+        if (!target.empty())
+            RichMd::ScrollToHeading(target);
+        target.clear();
+        scrollY = ImGui::GetScrollY();
+        RichMd::EndDocument();
+    };
+    bool ok = true;
+    for (const char* heading : {"the-end", "The end"}) {
+        id = heading;  // a new document
+        target = heading;
+        for (int i = 0; i < kScrollFrames; ++i)
+            DrawFrame(content);
+        ok = Expect("ScrollToHeading() scrolls to its heading", scrollY > 0.f && ImAbs(scrollY - endY) <= 1.f) && ok;
+    }
+
+    gOpenedLink.clear();
+    target = "No where";
+    DrawFrame(content);
+    ok = Expect("ScrollToHeading() of an unknown heading goes to OnOpenLink", gOpenedLink == "#no-where") && ok;
+    gOpenedLink.clear();
+    return ok;
 }
 
 // When the system asks for reduced motion, a scroll jumps (ScrollAnimation::FollowSystem, the default);
@@ -584,6 +621,7 @@ int main(int, char**)
     ok = CheckDrawnTitle() && ok;
     ok = CheckUnknownAnchor() && ok;
     ok = CheckRenderDocument() && ok;
+    ok = CheckScrollToHeading() && ok;
     ok = CheckReducedMotion() && ok;
     ok = CheckTableOfContents() && ok;
     ok = CheckSearch() && ok;
