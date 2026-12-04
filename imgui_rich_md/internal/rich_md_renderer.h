@@ -451,7 +451,7 @@ private:
 	MD_PARSER m_md;
 };
 
-// Returns a slug unchanged
+// The anchor of a heading's text, as GitHub makes it (`## The end` gives `the-end`); a slug is returned unchanged
 std::string HeadingSlug(const std::string& text);
 
 // A slug made from a heading's text, unique among those given so far (a repeated one gets -1, -2...)
